@@ -1,0 +1,52 @@
+growth_curves.py QC report
+============================================================
+
+INPUTS
+  workbook            synthetic_lethal_tecan_8-29-26.xlsx  (sheet Sheet2)
+  plate key           strain_key.csv
+
+TIME AXIS
+  cycles in export    300
+  read interval       889.8 s  (14.83 min)
+  backward jumps      1  (repaired by reconstruction)
+  full run length     73.90 h
+  truncated to        146 cycles, 35.84 h
+
+BLANK CORRECTION
+  blank wells         16
+  blank mean at t0    0.1675
+  blank mean at end   0.1633
+  drift over run      -0.0042
+  SD across blanks    0.0046  (at end)
+
+WELLS
+  double            45
+  single            30
+  blank             16
+  WT                5
+
+ENDPOINT OD600 at 35.84 h (blank-subtracted)
+
+               mean     sd  n
+  strain                     
+  WT          1.106  0.018  5
+  cps1        1.085  0.024  5
+  tsp2        1.049  0.037  5
+  cdc50       1.039  0.025  5
+  cps2        0.967  0.136  5
+  mpk1        0.730  0.357  5
+  cdc50-cps2  0.695  0.010  5
+  cdc50-tsp2  0.675  0.040  5
+  cdc50-cps1  0.599  0.044  5
+  mkk2        0.486  0.010  5
+  mpk1-tsp2   0.323  0.012  5
+  mpk1-cps2   0.307  0.023  5
+  mkk2-cps1   0.306  0.011  5
+  mkk2-cps2   0.297  0.016  5
+  mpk1-cps1   0.295  0.010  5
+  mkk2-tsp2   0.283  0.012  5
+
+REPLICATE SPREAD
+  strains above 15% CV at the endpoint -- inspect the
+  replicate figures before trusting their means:
+    mpk1          CV 49%

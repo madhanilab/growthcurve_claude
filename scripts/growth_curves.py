@@ -23,19 +23,19 @@ INPUTS
     strain_key.csv                        8 rows (a-h) x 12 cols, well -> strain
 
 OUTPUTS
-    processed/od_blank_subtracted.csv     tidy long form, one row per well-time
-    processed/strain_summary.csv          mean and SD per strain per timepoint
-    qc_report.txt                         every derived number this run used
-    figures/*.svg                         see build_figures()
+    run/processed/od_blank_subtracted.csv tidy long form, one row per well-time
+    run/processed/strain_summary.csv      mean and SD per strain per timepoint
+    run/qc_report.txt                     every derived number this run used
+    run/figures/*.svg                     see build_figures()
 
-NOTE  processed/ holds the FULL time course; TRUNCATE_H applies to figures only,
+NOTE  run/processed/ holds the FULL time course; TRUNCATE_H applies to figures only,
       so downstream fitting can choose its own window from the same tables.
 
 REQUIRES
     numpy, pandas, matplotlib, openpyxl
 
 RUN
-    python growth_curves.py
+    python scripts/growth_curves.py
 """
 
 from __future__ import annotations
@@ -95,10 +95,11 @@ def check_font(name: str = FONT) -> None:
 # --------------------------------------------------------------------------
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parent  # scripts/ -> repo root; inputs in data/, outputs in run/
 
-XLSX = HERE / "synthetic_lethal_tecan_8-29-26.xlsx"
+XLSX = REPO / "data" / "synthetic_lethal_tecan_8-29-26.xlsx"
 SHEET = "Sheet2"
-KEY = HERE / "strain_key.csv"
+KEY = REPO / "data" / "strain_key.csv"
 
 TRUNCATE_H = 36.0  # curves are cut here; the run itself is ~74 h
 LOG_FLOOR = 0.01  # below this, blank-subtracted OD is reader noise not growth
@@ -544,7 +545,7 @@ def main() -> int:
     tidy = build_tidy(od_bs, od, time_h, strains)
     summary = summarise(tidy)
 
-    processed = HERE / "processed"
+    processed = REPO / "run" / "processed"
     processed.mkdir(exist_ok=True)
     blank_mean = od.loc[blank_wells].mean(axis=0)
     pd.DataFrame({"time_h": time_h, "blank_mean_od": blank_mean.to_numpy()}).to_csv(
@@ -568,10 +569,10 @@ def main() -> int:
         "kept_h": float(plot_tidy["time_h"].max()),
         "class_counts": class_counts, **blank_stats,
     }
-    write_qc_report(HERE / "qc_report.txt", facts, plot_summary, plot_tidy)
+    write_qc_report(REPO / "run" / "qc_report.txt", facts, plot_summary, plot_tidy)
     print("  wrote qc_report.txt")
 
-    for path in build_figures(plot_tidy, plot_summary, HERE / "figures"):
+    for path in build_figures(plot_tidy, plot_summary, REPO / "run" / "figures"):
         print(f"  wrote figures/{path.name}")
 
     return 0

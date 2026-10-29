@@ -1,0 +1,6 @@
+# Generated output -- recreate with the scripts
+run/*
+!run/.gitkeep
+
+__pycache__/
+*.pyc
